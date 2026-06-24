@@ -16,20 +16,21 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Our Story', href: '#story' },
     { name: 'Training', href: '#training' },
+    { name: 'Packages', href: '#packages' },
     { name: 'Gallery', href: '#gallery' },
     { name: 'Reviews', href: '#reviews' },
   ];
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-md border-b border-white/10 py-3' : 'bg-transparent py-5'}`}>
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-md border-b border-white/10 py-2' : 'bg-transparent py-3 md:py-4'}`}>
+      <div className="w-full px-4 md:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
           <div className="flex items-center group cursor-pointer" onClick={() => window.location.href = '/'}>
             <img 
               src="/logo.png" 
               alt="Fight Mechanics Logo" 
-              className="h-16 w-auto transition-transform group-hover:scale-105" 
+              className={`w-auto transition-all duration-300 group-hover:scale-105 ${isScrolled ? 'h-16 md:h-20' : 'h-24 md:h-28'}`} 
             />
           </div>
 
@@ -44,9 +45,14 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            <button className="btn-primary text-xs tracking-widest uppercase">
+            <a 
+              href="https://forms.gle/45hGinxgXRu2VxRT9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary text-xs tracking-widest uppercase inline-block text-center"
+            >
               Book Free Trial
-            </button>
+            </a>
           </div>
 
           {/* Mobile Toggle */}
@@ -74,9 +80,14 @@ const Navbar = () => {
               {link.name}
             </a>
           ))}
-          <button className="btn-primary w-full uppercase tracking-widest">
+          <a 
+            href="https://forms.gle/45hGinxgXRu2VxRT9"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary w-full uppercase tracking-widest text-center"
+          >
             Book Free Trial
-          </button>
+          </a>
         </div>
       )}
     </nav>
